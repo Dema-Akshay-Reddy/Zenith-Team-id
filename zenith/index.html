@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Round 1 Results · ZENITH 2K26 - The AI Voyage</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08080a; --card:#121218; --line:#34313b; --ink:#f4f2f6; --body:#c9c6d0; --mute:#a29faf; --dim:#777481;
+  --em:#20e399; --or:#f86628; --ind:#5b57e6; --rose:#fb7185; --amber:#f5b94a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--body);font-family:'Plus Jakarta Sans',Arial,Helvetica,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+body{background-image:url('https://www.zenith2k26.tech/assets/email/email-shell-texture.jpg');background-repeat:repeat}
+.shell{max-width:760px;margin:0 auto;background:var(--bg);min-height:100vh}
+img{display:block;max-width:100%;height:auto}
+.hero img{width:100%}
+.ident{text-align:center;padding:22px 28px 12px}
+.ident img{max-width:540px;width:100%;margin:0 auto}
+.tag{font-size:22px;line-height:1.35;font-weight:800;letter-spacing:7px;text-transform:uppercase;color:#ece9e2;margin-top:4px}
+.mono{font-family:'JetBrains Mono','Courier New',monospace}
+.sub{font-size:11px;letter-spacing:3px;color:var(--mute);margin-top:13px}
+.main{padding:26px 6% 10px}
+.marker{font-family:'Permanent Marker','Trebuchet MS',cursive;font-size:25px;line-height:1.35;color:#ece9e2;margin:0}
+.bar{width:112px;height:4px;background:var(--em);margin:8px 0 22px}
+.h{font-size:14px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--em);margin:26px 0 12px}
+p{margin:0 0 15px}
+strong{color:var(--ink)}
+a{color:var(--em)}
+/* search */
+.field{position:relative}
+label.lab{display:block;font-size:13px;color:var(--mute);margin-bottom:8px}
+input[type=text]{width:100%;background:var(--card);border:1px solid var(--line);color:var(--ink);font:500 16px 'Plus Jakarta Sans',Arial,sans-serif;padding:15px 16px;border-radius:0;outline:none}
+input[type=text]:focus{border-color:var(--em);box-shadow:0 0 0 3px rgba(32,227,153,.18)}
+.row{display:flex;gap:10px}
+.row .field{flex:1}
+.cta{background:var(--or);color:var(--bg);border:0;font:800 14px 'Plus Jakarta Sans',Arial,sans-serif;letter-spacing:.5px;text-transform:uppercase;padding:0 26px;cursor:pointer;white-space:nowrap}
+.cta:hover{filter:brightness(1.08)}
+.cta:focus-visible,.ghost:focus-visible,.opt:focus-visible,.sug li:focus-visible{outline:3px solid var(--ind);outline-offset:2px}
+.sug{position:absolute;z-index:20;left:0;right:0;top:100%;margin:2px 0 0;padding:0;list-style:none;background:var(--card);border:1px solid var(--line);max-height:280px;overflow:auto}
+.sug li{padding:11px 16px;cursor:pointer;color:var(--ink);display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #1c1c24}
+.sug li:last-child{border:0}
+.sug li.on,.sug li:hover{background:#1b1b26}
+.sug small{color:var(--dim);font-size:11px;font-family:'JetBrains Mono',monospace}
+.sug mark{background:none;color:var(--em)}
+/* results */
+#out{margin-top:30px}
+.banner{padding:18px 20px;border-left:4px solid;background:var(--card);font-weight:700;font-size:16px;line-height:1.55;color:var(--ink);animation:pop .35s ease-out}
+.banner.ok{border-color:var(--em);background:linear-gradient(90deg,rgba(32,227,153,.14),var(--card))}
+.banner.no{border-color:var(--amber);background:linear-gradient(90deg,rgba(245,185,74,.12),var(--card))}
+.banner.nf{border-color:var(--rose);background:linear-gradient(90deg,rgba(251,113,133,.12),var(--card))}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
+.idbox{margin:22px 0;padding:20px;background:var(--card);border:1px solid var(--line);display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.idbox .l{font-size:12px;color:var(--mute)}
+.idbox .v{font-family:'JetBrains Mono',monospace;font-size:30px;font-weight:600;color:var(--em);letter-spacing:2px;line-height:1.2}
+.idbox.amber .v{color:var(--amber)}
+.ghost{background:transparent;border:1px solid var(--em);color:var(--em);font:700 13px 'Plus Jakarta Sans',sans-serif;padding:11px 18px;cursor:pointer}
+.ghost:hover{background:rgba(32,227,153,.1)}
+.facts{margin:0 0 10px}
+.fact{display:flex;gap:12px;margin:0 0 10px}
+.fact i{flex:0 0 7px;height:7px;background:var(--ind);margin-top:12px}
+.fact span{color:var(--body)}
+.disamb{display:grid;gap:10px;margin-top:16px}
+.opt{text-align:left;background:var(--card);border:1px solid var(--line);color:var(--ink);padding:14px 16px;cursor:pointer;font:500 15px 'Plus Jakarta Sans',sans-serif;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.opt:hover{border-color:var(--ind)}
+.opt small{color:var(--mute);font-family:'JetBrains Mono',monospace;font-size:12px}
+.cta.block{display:inline-block;padding:16px 28px;text-decoration:none;margin:0 0 18px}
+.foot{text-align:center;padding:42px 28px 34px}
+.foot img{width:320px;margin:0 auto 18px}
+.foot .m{font-size:11px;letter-spacing:1.8px;color:var(--mute);padding-bottom:18px}
+.foot hr{border:0;height:1px;background:var(--line);margin:0}
+.foot .r{font-size:13px;padding-top:18px;line-height:1.75}
+.foot .z{font-size:9px;letter-spacing:1px;color:var(--dim);padding-top:18px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+.sr{position:absolute;left:-9999px}
+@media(max-width:640px){
+  .marker{font-size:22px}.tag{font-size:17px;letter-spacing:5px}
+  .row{flex-direction:column}.cta{padding:15px 10px}
+  .idbox .v{font-size:24px}.cta.block{display:block;text-align:center;padding:15px 10px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.banner{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div class="shell">
+  <div class="hero"><img src="https://www.zenith2k26.tech/assets/email/email-hero-logos.png" alt="MLR Institute of Technology, SCOPE Club and AWS Student Builder Group" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'mono sub',style:'text-align:center;padding:24px',textContent:'MLR INSTITUTE OF TECHNOLOGY  /  SCOPE CLUB'}))"></div>
+
+  <div class="ident">
+    <img src="https://www.zenith2k26.tech/assets/email/email-identity.png" alt="ZENITH — The Year of 2K26" onerror="this.style.display='none'">
+    <div class="tag">The AI Voyage</div>
+    <div class="mono sub">[&nbsp; ROUND 1 RESULTS PORTAL &nbsp;]</div>
+  </div>
+
+  <main class="main">
+    <h1 class="marker">Check your team's status</h1>
+    <div class="bar"></div>
+    <p>Enter your <strong>Team Name</strong> exactly as you registered it. You do not need your Team ID — we will show it to you.</p>
+
+    <div id="f">
+      <label class="lab" for="q">Team Name</label>
+      <div class="row">
+        <div class="field">
+          <input type="text" id="q" placeholder="Enter your team name" autocapitalize="off" spellcheck="false">
+        </div>
+        <button class="cta" type="button" id="go">Check status</button>
+      </div>
+    </div>
+
+    <section id="out" aria-live="polite"></section>
+  </main>
+
+  <footer class="foot">
+    <img src="https://www.zenith2k26.tech/assets/email/email-footer-wordmark.png" alt="ZENITH" width="320" onerror="this.style.display='none'">
+    <div class="mono m">BUILD&nbsp;&nbsp;/&nbsp;&nbsp;INNOVATE&nbsp;&nbsp;/&nbsp;&nbsp;COMPETE</div>
+    <hr>
+    <div class="r">Regards,<br><strong>Team ZENITH 2K26</strong><br>SCOPE Club, MLR Institute of Technology</div>
+    <div class="mono z">ZENITH’26&nbsp;&nbsp;·&nbsp;&nbsp;THE AI VOYAGE</div>
+  </footer>
+</div>
+
+<script>
+/* =====================================================================
+   DATA  — SAMPLE ONLY. Replace both arrays by running build_data.py on
+   your two Excel files and pasting its output here (see the script).
+   Public fields only: no emails, mobiles or ranks are ever embedded.
+   ===================================================================== */
+const TEAMS = [{"id": "ZE2K26058", "name": "Team Ctrl+Alt+Defeat", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26199", "name": "Aspire", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26270", "name": "Code loggers", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26319", "name": "Reigns", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26134", "name": "Algorithm Avengers", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26241", "name": "CLOUDNOVA", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26068", "name": "Aurex", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26008", "name": "CODEX", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26154", "name": "Silicon Sentinels", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26225", "name": "The Hopelesss Guy's", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26194", "name": "Arcet", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26074", "name": "Team beast", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26035", "name": "Team Shouryanga", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26137", "name": "Hacks", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26146", "name": "Quadralets", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26052", "name": "VIBECODERS", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26139", "name": "TEAM LEO", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26288", "name": "CODEVEDA", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26221", "name": "Syntax squad", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26232", "name": "DOOM5069", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26122", "name": "NOVA", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26250", "name": "COREX", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26078", "name": "CiphertZ", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26063", "name": "TechnoZ", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26133", "name": "Janga Vishwanath Reddy", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26304", "name": "Runtime Rebels", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26144", "name": "Team zyrom", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26123", "name": "HACKNX", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26202", "name": "Quantum Quotients", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26175", "name": "TEAM GSR", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26116", "name": "Iterative Crusaders", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26101", "name": "TIZEN", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26264", "name": "Chikkom", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26152", "name": "UV ENGINEERS", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26242", "name": "AVENGERS", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26329", "name": "Team Ignite", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26164", "name": "Team Zeon", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26165", "name": "NEXAURA", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26131", "name": "Kanyarasi", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26157", "name": "Celestia", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26187", "name": "Future frame", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26148", "name": "Medisphere", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26125", "name": "Maximus Decimus Meridius", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26104", "name": "Hack masters", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26173", "name": "Team Rolex", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26076", "name": "Team nike", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26013", "name": "Dum biryanii", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26071", "name": "Xyz", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26244", "name": "cybernova", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26132", "name": "HashMaster", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26208", "name": "TECH TITANS", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26094", "name": "Falcon", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26190", "name": "Byte Force", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26083", "name": "Team Kanyarasi", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26130", "name": "S.H.I.E.L.D", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26040", "name": "Team Nexora", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26149", "name": "Narayani", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26050", "name": "FinGuardians", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26188", "name": "Tensor Titans", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26220", "name": "The Wise Mens", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26306", "name": "Team zero", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26121", "name": "Xtreme-Kids", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26214", "name": "Team NeXus", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26215", "name": "CODEX9", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26106", "name": "INTELLIX NOVA", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26153", "name": "Innovators Hub", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26268", "name": "LakeIntel", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26290", "name": "Bot hackers", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26108", "name": "Jambalakidipamba", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26271", "name": "Team Thuruvam", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26128", "name": "Agents", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26158", "name": "CODEX", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26252", "name": "NEXUS", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26042", "name": "yathrakarthi35", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26207", "name": "Team HASH", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26239", "name": "Snyptech", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26117", "name": "Qoqsiik", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26026", "name": "VECTOR_VAGABONDS", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26039", "name": "QUAD STACK", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26189", "name": "Black knights", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26017", "name": "Samosa", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26082", "name": "team rocket", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26186", "name": "traxmax", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26007", "name": "TEAM ALPHA", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26023", "name": "HACKSTREAKS", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26295", "name": "Perhaps.v4", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26174", "name": "Sankalp", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26310", "name": "Blaze", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26020", "name": "Mohammed A", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26021", "name": "TEAM AETHER", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26027", "name": "Team Hynex", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26006", "name": "DuoX", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26228", "name": "Hackkers", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26276", "name": "FusionX", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26141", "name": "Resolion", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26305", "name": "Aarambh", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26109", "name": "Twinkle Twinkle Little Star", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26162", "name": "Kanyarasi", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26282", "name": "Team Slytherin", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26301", "name": "Brainwave", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26054", "name": "Sreeja Reddy", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26095", "name": "Team Contenders", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26045", "name": "DEVORA", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26073", "name": "Cyber Arch", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26238", "name": "InnovHer", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26059", "name": "Triangle", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26313", "name": "sethsuraj520", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26245", "name": "VoidVerse", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26024", "name": "DR DOOM", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26066", "name": "Alzari Clusters", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26201", "name": "Aurora", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26204", "name": "AstraByte", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26172", "name": "Team PG", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26135", "name": "SyNtRax", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26185", "name": "Bytecoders", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26037", "name": "VYUHA", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26047", "name": "INNOVATORS", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26002", "name": "Baddies", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26001", "name": "MediPriority", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26030", "name": "M1887", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26107", "name": "Siva Kiruthiga T", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26053", "name": "VisionTech", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26031", "name": "Silent Void", "count": 0, "leader": "", "org": ""}, {"id": "ZE2K26062", "name": "Infinity Matrix", "count": 0, "leader": "", "org": ""}];
+const RESULTS = {"ZE2K26058": "", "ZE2K26199": "", "ZE2K26270": "", "ZE2K26319": "", "ZE2K26134": "", "ZE2K26241": "", "ZE2K26068": "", "ZE2K26008": "", "ZE2K26154": "", "ZE2K26225": "", "ZE2K26194": "", "ZE2K26074": "", "ZE2K26035": "", "ZE2K26137": "", "ZE2K26146": "", "ZE2K26052": "", "ZE2K26139": "", "ZE2K26288": "", "ZE2K26221": "", "ZE2K26232": "", "ZE2K26122": "", "ZE2K26250": "", "ZE2K26078": "", "ZE2K26063": "", "ZE2K26133": "", "ZE2K26304": "", "ZE2K26144": "", "ZE2K26123": "", "ZE2K26202": "", "ZE2K26175": "", "ZE2K26116": "", "ZE2K26101": "", "ZE2K26264": "", "ZE2K26152": "", "ZE2K26242": "", "ZE2K26329": "", "ZE2K26164": "", "ZE2K26165": "", "ZE2K26131": "", "ZE2K26157": "", "ZE2K26187": "", "ZE2K26148": "", "ZE2K26125": "", "ZE2K26104": "", "ZE2K26173": "", "ZE2K26076": "", "ZE2K26013": "", "ZE2K26071": "", "ZE2K26244": "", "ZE2K26132": "", "ZE2K26208": "", "ZE2K26094": "", "ZE2K26190": "", "ZE2K26083": "", "ZE2K26130": "", "ZE2K26040": "", "ZE2K26149": "", "ZE2K26050": "", "ZE2K26188": "", "ZE2K26220": "", "ZE2K26306": "", "ZE2K26121": "", "ZE2K26214": "", "ZE2K26215": "", "ZE2K26106": "", "ZE2K26153": "", "ZE2K26268": "", "ZE2K26290": "", "ZE2K26108": "", "ZE2K26271": "", "ZE2K26128": "", "ZE2K26158": "", "ZE2K26252": "", "ZE2K26042": "", "ZE2K26207": "", "ZE2K26239": "", "ZE2K26117": "", "ZE2K26026": "", "ZE2K26039": "", "ZE2K26189": "", "ZE2K26017": "", "ZE2K26082": "", "ZE2K26186": "", "ZE2K26007": "", "ZE2K26023": "", "ZE2K26295": "", "ZE2K26174": "", "ZE2K26310": "", "ZE2K26020": "", "ZE2K26021": "", "ZE2K26027": "", "ZE2K26006": "", "ZE2K26228": "", "ZE2K26276": "", "ZE2K26141": "", "ZE2K26305": "", "ZE2K26109": "", "ZE2K26162": "", "ZE2K26282": "", "ZE2K26301": "", "ZE2K26054": "", "ZE2K26095": "", "ZE2K26045": "", "ZE2K26073": "", "ZE2K26238": "", "ZE2K26059": "", "ZE2K26313": "", "ZE2K26245": "", "ZE2K26024": "", "ZE2K26066": "", "ZE2K26201": "", "ZE2K26204": "", "ZE2K26172": "", "ZE2K26135": "", "ZE2K26185": "", "ZE2K26037": "", "ZE2K26047": "", "ZE2K26002": "", "ZE2K26001": "", "ZE2K26030": "", "ZE2K26107": "", "ZE2K26053": "", "ZE2K26031": "", "ZE2K26062": ""};
+/* ===================================================================== */
+
+const LUMA="https://luma.com/wh6hsapq";
+const WA="https://chat.whatsapp.com/CGIGc4kDxpAGripOFtb2M0?s=cl&p=a&iam=2";
+const $=s=>document.querySelector(s);
+const q=$('#q'), out=$('#out');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+
+q.addEventListener('input',()=>{out.innerHTML='';});
+const run=()=>lookup(norm(q.value));
+$('#go').addEventListener('click',run);
+q.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();run();}});
+
+function lookup(key){
+  if(!key){out.innerHTML='';return;}
+  const m=TEAMS.filter(t=>norm(t.name)===key);
+  if(!m.length)return notFound();
+  if(m.length>1)return disambiguate(m);
+  show(m[0]);
+}
+function notFound(){
+  out.innerHTML=`<div class="banner nf" role="alert">Team Name not found. Please check the spelling and try again.</div>`;
+}
+function disambiguate(m){
+  out.innerHTML=`<div class="banner" style="border-color:var(--ind)">More than one team is registered as <strong>${esc(m[0].name)}</strong>. Select yours to continue.</div>
+  <div class="disamb">${m.map((t,i)=>`<button type="button" class="opt" data-i="${i}"><span>${esc(t.id)}${t.leader?' · '+esc(t.leader):''}</span><small>${esc([RESULTS[t.id],t.org].filter(Boolean).join(' · '))}</small></button>`).join('')}</div>`;
+  out.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>show(m[+b.dataset.i])));
+}
+function fact(k,v){return `<div class="fact"><i></i><span><strong>${k}:</strong> ${v}</span></div>`;}
+
+function show(t){
+  const domain=(t.id in RESULTS)?(RESULTS[t.id]||'Shortlisted'):null;
+  const idbox=(cls)=>`<div class="idbox ${cls}"><div><div class="l">Your assigned Team ID</div><div class="v" id="tid">${esc(t.id)}</div></div>${cls===''?'<button type="button" class="ghost" id="copy">Copy Team ID</button>':''}</div>`;
+  if(domain){
+    out.innerHTML=`
+      <div class="banner ok">Congratulations! Your team has been SHORTLISTED for the next round of ZENITH 2K26 - The AI Voyage!</div>
+      ${idbox('')}
+      <div class="facts">
+        ${fact('Team Name',esc(t.name))}${RESULTS[t.id]?fact('Domain',esc(domain)):''}${t.leader?fact('Team Leader',esc(t.leader)):''}
+        ${t.count?fact('Team Size',esc(t.count)+' members'):''}${t.org?fact('Organisation',esc(t.org)):''}
+      </div>
+      <div class="h">Next steps: complete your registration</div>
+      <p>Register on Luma using your Team ID above, then have every team member join the official WhatsApp group for schedules, guidelines and announcements.</p>
+      <a class="cta block" href="${LUMA}" target="_blank" rel="noopener">Complete Luma registration&nbsp;&nbsp;→</a>
+      <p><strong>WhatsApp Group Link:</strong> <a href="${WA}" target="_blank" rel="noopener" style="word-break:break-all">${esc(WA)}</a></p>
+      <div class="h">Event details</div>
+      ${fact('Event','ZENITH 2K26 - The AI Voyage')}${fact('Dates','17th, 18th &amp; 19th December 2026')}${fact('Venue','MLR Institute of Technology, Hyderabad')}
+      <p style="margin-top:18px">Get ready for an exciting and rewarding hackathon experience!</p>`;
+    $('#copy').addEventListener('click',async e=>{
+      const b=e.currentTarget;
+      try{await navigator.clipboard.writeText(t.id);}catch{const r=document.createRange();r.selectNodeContents($('#tid'));const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');}
+      b.textContent='Copied';setTimeout(()=>b.textContent='Copy Team ID',1800);
+    });
+    confetti();
+  }else{
+    out.innerHTML=`
+      <div class="banner no">Thank you for participating in Round 1 of ZENITH 2K26! Unfortunately, your team was not shortlisted for the next round.</div>
+      ${idbox('amber')}
+      <div class="facts">${fact('Team Name',esc(t.name))}${t.leader?fact('Team Leader',esc(t.leader)):''}</div>
+      <p style="margin-top:18px">We received a remarkable number of strong entries, and the effort your team put into its Round 1 PPT was noticed. Keep building, keep experimenting, and we hope to see you at future SCOPE Club events.</p>
+      <p><strong>Team ZENITH 2K26</strong><br>SCOPE Club, MLR Institute of Technology</p>`;
+  }
+  out.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+}
+
+/* one-shot confetti, skipped when reduced motion is requested */
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const c=$('#confetti'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+  const cols=['#20e399','#f86628','#5b57e6','#ece9e2'];
+  const P=Array.from({length:110},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.4,w:5+Math.random()*6,h:8+Math.random()*8,vx:-1.5+Math.random()*3,vy:2+Math.random()*3.5,r:Math.random()*6,vr:-.2+Math.random()*.4,c:cols[Math.random()*4|0]}));
+  let f=0;(function tick(){
+    x.clearRect(0,0,c.width,c.height);
+    P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.globalAlpha=Math.max(0,1-f/170);x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore();});
+    if(++f<170)requestAnimationFrame(tick);else x.clearRect(0,0,c.width,c.height);
+  })();
+}
+</script>
+</body>
+</html>
