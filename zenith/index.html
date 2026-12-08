@@ -153,8 +153,8 @@ function notFound(){
   out.innerHTML=`<div class="banner nf" role="alert">Team Name not found. Please check the spelling and try again.</div>`;
 }
 function disambiguate(m){
-  out.innerHTML=`<div class="banner" style="border-color:var(--ind)">More than one team is registered as <strong>${esc(m[0].name)}</strong>. Select yours to continue.</div>
-  <div class="disamb">${m.map((t,i)=>`<button type="button" class="opt" data-i="${i}"><span>${esc(t.id)}${t.leader?' · '+esc(t.leader):''}</span><small>${esc([RESULTS[t.id],t.org].filter(Boolean).join(' · '))}</small></button>`).join('')}</div>`;
+  out.innerHTML=`<div class="banner" style="border-color:var(--ind)">More than one team is registered as <strong>${esc(m[0].name)}</strong>. Pick your Team Leader below to view your Team ID and status.</div>
+  <div class="disamb">${m.map((t,i)=>`<button type="button" class="opt" data-i="${i}"><span><strong>Leader:</strong> ${esc(t.leader||'N/A')} <small>(${esc(t.id)})</small></span><small>${esc([t.org,t.count?t.count+' members':''].filter(Boolean).join(' · '))}</small></button>`).join('')}</div>`;
   out.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>show(m[+b.dataset.i])));
 }
 function fact(k,v){return `<div class="fact"><i></i><span><strong>${k}:</strong> ${v}</span></div>`;}
