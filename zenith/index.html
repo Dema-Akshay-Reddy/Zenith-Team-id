@@ -162,7 +162,7 @@ function lookup(key){
   show(m[0]);
 }
 function notFound(){
-  out.innerHTML=`<div class="banner nf" role="alert">Team Name is incorrect or not shortlisted. Please check the spelling and try again.</div>`;
+  out.innerHTML=`<div class="banner nf" role="alert">Team Name is incorrect or not shortlisted.</div>`;
 }
 function disambiguate(m){
   out.innerHTML=`<div class="banner" style="border-color:var(--ind)">More than one team is registered as <strong>${esc(m[0].name)}</strong>. Pick your Team Leader below to view your Team ID and status.</div>
