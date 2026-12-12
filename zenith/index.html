@@ -329,6 +329,26 @@ const RESULTS = {
   "ZE2K26345":"","ZE2K26346":""
 };
 
+/* DUPLICATE TEAM EXCEPTION LIST */
+const DUPLICATE_LEADERS = {
+  "ZE2K26008": { leader: "Leader Name for ZE2K26008 (CODEX)", org: "Diksha Jain" },
+  "ZE2K26158": { leader: "Leader Name for ZE2K26158 (CODEX)", org: "Boomika V" },
+  "ZE2K26131": { leader: "Leader Name for ZE2K26131 (Kanyarasi)", org: "Lakshmi Tulasi Pathiyala" },
+  "ZE2K26162": { leader: "Leader Name for ZE2K26162 (Kanyarasi)", org: "Kasanagottu Snehith" },
+  "ZE2K26195": { leader: "Leader Name for ZE2K26195 (avengers)", org: "DHATHRI GUDURU" },
+  "ZE2K26242": { leader: "Leader Name for ZE2K26242 (AVENGERS)", org: "Ashpreet Singh Saini"}
+};
+
+/* APPLY EXCEPTION DETAILS USING TEAM ID */
+TEAMS.forEach(team => {
+  const exception = DUPLICATE_LEADERS[team.id];
+
+  if (!exception) return;
+
+  if (exception.leader) team.leader = exception.leader;
+  if (exception.org) team.org = exception.org;
+});
+
 const LUMA = "https://luma.com/wh6hsapq";
 const WA = "https://chat.whatsapp.com/CGIGc4kDxpAGripOFtb2M0?s=cl&p=a&iam=2";
 
@@ -336,7 +356,7 @@ const $ = s => document.querySelector(s);
 const q = $('#q');
 const out = $('#out');
 
-/* FIXED HTML ESCAPING FUNCTION */
+/* HTML ESCAPING FUNCTION */
 const esc = s => String(s).replace(/[&<>"']/g, c => ({
   '&': '&amp;',
   '<': '&lt;',
