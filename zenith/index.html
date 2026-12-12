@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -28,7 +29,6 @@ img{display:block;max-width:100%;height:auto}
 p{margin:0 0 15px}
 strong{color:var(--ink)}
 a{color:var(--em)}
-/* search */
 .field{position:relative}
 label.lab{display:block;font-size:13px;color:var(--mute);margin-bottom:8px}
 input[type=text]{width:100%;background:var(--card);border:1px solid var(--line);color:var(--ink);font:500 16px 'Plus Jakarta Sans',Arial,sans-serif;padding:15px 16px;border-radius:0;outline:none}
@@ -37,14 +37,13 @@ input[type=text]:focus{border-color:var(--em);box-shadow:0 0 0 3px rgba(32,227,1
 .row .field{flex:1}
 .cta{background:var(--or);color:var(--bg);border:0;font:800 14px 'Plus Jakarta Sans',Arial,sans-serif;letter-spacing:.5px;text-transform:uppercase;padding:0 26px;cursor:pointer;white-space:nowrap}
 .cta:hover{filter:brightness(1.08)}
-.cta:focus-visible,.ghost:focus-visible,.opt:focus-visible,.sug li:focus-visible{outline:3px solid var(--ind);outline-offset:2px}
+.cta:focus-visible,.ghost:focus-visible,.opt:focus-visible{outline:3px solid var(--ind);outline-offset:2px}
 .sug{position:absolute;z-index:20;left:0;right:0;top:100%;margin:2px 0 0;padding:0;list-style:none;background:var(--card);border:1px solid var(--line);max-height:280px;overflow:auto}
 .sug li{padding:11px 16px;cursor:pointer;color:var(--ink);display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #1c1c24}
 .sug li:last-child{border:0}
 .sug li.on,.sug li:hover{background:#1b1b26}
 .sug small{color:var(--dim);font-size:11px;font-family:'JetBrains Mono',monospace}
 .sug mark{background:none;color:var(--em)}
-/* results */
 #out{margin-top:30px}
 .banner{padding:18px 20px;border-left:4px solid;background:var(--card);font-weight:700;font-size:16px;line-height:1.55;color:var(--ink);animation:pop .35s ease-out}
 .banner.ok{border-color:var(--em);background:linear-gradient(90deg,rgba(32,227,153,.14),var(--card))}
@@ -85,12 +84,18 @@ input[type=text]:focus{border-color:var(--em);box-shadow:0 0 0 3px rgba(32,227,1
 <body>
 <canvas id="confetti" aria-hidden="true"></canvas>
 <div class="shell">
-  <div class="hero"><img src="https://www.zenith2k26.tech/assets/email/email-hero-logos.png" alt="MLR Institute of Technology, SCOPE Club and AWS Student Builder Group" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'mono sub',style:'text-align:center;padding:24px',textContent:'MLR INSTITUTE OF TECHNOLOGY  /  SCOPE CLUB'}))"></div>
+  <div class="hero">
+    <img src="https://www.zenith2k26.tech/assets/email/email-hero-logos.png"
+         alt="MLR Institute of Technology, SCOPE Club and AWS Student Builder Group"
+         onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'mono sub',style:'text-align:center;padding:24px',textContent:'MLR INSTITUTE OF TECHNOLOGY / SCOPE CLUB'}))">
+  </div>
 
   <div class="ident">
-    <img src="https://www.zenith2k26.tech/assets/email/email-identity.png" alt="ZENITH — The Year of 2K26" onerror="this.style.display='none'">
+    <img src="https://www.zenith2k26.tech/assets/email/email-identity.png"
+         alt="ZENITH — The Year of 2K26"
+         onerror="this.style.display='none'">
     <div class="tag">The AI Voyage</div>
-    <div class="mono sub">[  ROUND 1 RESULTS PORTAL  ]</div>
+    <div class="mono sub">[ ROUND 1 RESULTS PORTAL ]</div>
   </div>
 
   <main class="main">
@@ -112,19 +117,17 @@ input[type=text]:focus{border-color:var(--em);box-shadow:0 0 0 3px rgba(32,227,1
   </main>
 
   <footer class="foot">
-    <img src="https://www.zenith2k26.tech/assets/email/email-footer-wordmark.png" alt="ZENITH" width="320" onerror="this.style.display='none'">
-    <div class="mono m">BUILD  /  INNOVATE  /  COMPETE</div>
+    <img src="https://www.zenith2k26.tech/assets/email/email-footer-wordmark.png"
+         alt="ZENITH" width="320" onerror="this.style.display='none'">
+    <div class="mono m">BUILD / INNOVATE / COMPETE</div>
     <hr>
     <div class="r">Regards,<br><strong>Team ZENITH 2K26</strong><br>SCOPE Club, MLR Institute of Technology</div>
-    <div class="mono z">ZENITH’26  ·  THE AI VOYAGE</div>
+    <div class="mono z">ZENITH’26 · THE AI VOYAGE</div>
   </footer>
 </div>
 
 <script>
-/* =====================================================================
-   DATA — Existing shortlisted teams plus newly added shortlisted teams.
-   Public fields only: no emails, mobiles or ranks are embedded.
-   ===================================================================== */
+/* TEAM DATA */
 const TEAMS = [
   {"id":"ZE2K26058","name":"Team Ctrl+Alt+Defeat","count":0,"leader":"","org":""},
   {"id":"ZE2K26199","name":"Aspire","count":0,"leader":"","org":""},
@@ -325,96 +328,263 @@ const RESULTS = {
   "ZE2K26339":"","ZE2K26340":"","ZE2K26341":"","ZE2K26342":"","ZE2K26343":"",
   "ZE2K26345":"","ZE2K26346":""
 };
-/* ===================================================================== */
-const DUPLICATE_LEADERS = {
-  "ZE2K26008": { leader: "Leader Name for ZE2K26008 (CODEX)", org: "Diksha Jain" },
-  "ZE2K26158": { leader: "Leader Name for ZE2K26158 (CODEX)", org: "Boomika V" },
-  "ZE2K26131": { leader: "Leader Name for ZE2K26131 (Kanyarasi)", org: "Lakshmi Tulasi Pathiyala" },
-  "ZE2K26162": { leader: "Leader Name for ZE2K26162 (Kanyarasi)", org: "Kasanagottu Snehith" },
-  "ZE2K26195": { leader: "Leader Name for ZE2K26195 (avengers)", org: "DHATHRI GUDURU" },
-  "ZE2K26242": { leader: "Leader Name for ZE2K26242 (AVENGERS)", org: "Ashpreet Singh Saini"}
-};
 
-TEAMS.forEach(t => {
-  if (DUPLICATE_LEADERS[t.id]) {
-    if (DUPLICATE_LEADERS[t.id].leader) t.leader = DUPLICATE_LEADERS[t.id].leader;
-    if (DUPLICATE_LEADERS[t.id].org) t.org = DUPLICATE_LEADERS[t.id].org;
+const LUMA = "https://luma.com/wh6hsapq";
+const WA = "https://chat.whatsapp.com/CGIGc4kDxpAGripOFtb2M0?s=cl&p=a&iam=2";
+
+const $ = s => document.querySelector(s);
+const q = $('#q');
+const out = $('#out');
+
+/* FIXED HTML ESCAPING FUNCTION */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#39;'
+}[c]));
+
+const norm = s => String(s)
+  .toLowerCase()
+  .normalize('NFKD')
+  .replace(/[\u0300-\u036f]/g,'')
+  .replace(/[^a-z0-9]+/g,' ')
+  .trim();
+
+q.addEventListener('input', () => {
+  out.innerHTML = '';
+});
+
+const run = () => lookup(norm(q.value));
+
+$('#go').addEventListener('click', run);
+
+q.addEventListener('keydown', e => {
+  if(e.key === 'Enter'){
+    e.preventDefault();
+    run();
   }
 });
-const LUMA="https://luma.com/wh6hsapq";
-const WA="https://chat.whatsapp.com/CGIGc4kDxpAGripOFtb2M0?s=cl&p=a&iam=2";
-const $=s=>document.querySelector(s);
-const q=$('#q'), out=$('#out');
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&','<':'<','>':'>','"':'"',"'":'''}[c]));
-const norm=s=>String(s).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
-
-q.addEventListener('input',()=>{out.innerHTML='';});
-const run=()=>lookup(norm(q.value));
-$('#go').addEventListener('click',run);
-q.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();run();}});
 
 function lookup(key){
-  if(!key){out.innerHTML='';return;}
-  const m=TEAMS.filter(t=>norm(t.name)===key);
-  if(!m.length)return notFound();
-  if(m.length>1)return disambiguate(m);
-  show(m[0]);
+  if(!key){
+    out.innerHTML = '';
+    return;
+  }
+
+  const matches = TEAMS.filter(t => norm(t.name) === key);
+
+  if(!matches.length){
+    notFound();
+    return;
+  }
+
+  if(matches.length > 1){
+    disambiguate(matches);
+    return;
+  }
+
+  show(matches[0]);
 }
+
 function notFound(){
-  out.innerHTML=`<div class="banner nf" role="alert">Team Name is incorrect or not shortlisted.</div>`;
+  out.innerHTML = `
+    <div class="banner nf" role="alert">
+      Team Name is incorrect or not shortlisted.
+    </div>`;
 }
-function disambiguate(m){
-  out.innerHTML=`<div class="banner" style="border-color:var(--ind)">More than one team is registered as <strong>${esc(m[0].name)}</strong>. Pick your Team Leader below to view your Team ID and status.</div>
-  <div class="disamb">${m.map((t,i)=>`<button type="button" class="opt" data-i="${i}"><span><strong>Leader:</strong> ${esc(t.leader||'N/A')} <small>(${esc(t.id)})</small></span><small>${esc([t.org,t.count?t.count+' members':''].filter(Boolean).join(' · '))}</small></button>`).join('')}</div>`;
-  out.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>show(m[+b.dataset.i])));
+
+function disambiguate(matches){
+  out.innerHTML = `
+    <div class="banner" style="border-color:var(--ind)">
+      More than one team is registered as
+      <strong>${esc(matches[0].name)}</strong>.
+      Pick your Team Leader below to view your Team ID and status.
+    </div>
+
+    <div class="disamb">
+      ${matches.map((t,i) => `
+        <button type="button" class="opt" data-i="${i}">
+          <span>
+            <strong>Leader:</strong> ${esc(t.leader || 'N/A')}
+            <small>(${esc(t.id)})</small>
+          </span>
+          <small>
+            ${esc([t.org,t.count ? t.count + ' members' : ''].filter(Boolean).join(' · '))}
+          </small>
+        </button>
+      `).join('')}
+    </div>`;
+
+  out.querySelectorAll('.opt').forEach(button => {
+    button.addEventListener('click', () => {
+      show(matches[Number(button.dataset.i)]);
+    });
+  });
 }
-function fact(k,v){return `<div class="fact"><i></i><span><strong>${k}:</strong> ${v}</span></div>`;}
+
+function fact(key,value){
+  return `<div class="fact"><i></i><span><strong>${key}:</strong> ${value}</span></div>`;
+}
 
 function show(t){
-  const domain=(t.id in RESULTS)?(RESULTS[t.id]||'Shortlisted'):null;
-  const idbox=(cls)=>`<div class="idbox ${cls}"><div><div class="l">Your assigned Team ID</div><div class="v" id="tid">${esc(t.id)}</div></div>${cls===''?'<button type="button" class="ghost" id="copy">Copy Team ID</button>':''}</div>`;
-  if(domain){
-    out.innerHTML=`
-      <div class="banner ok">Congratulations! Your team has been SHORTLISTED for the next round of ZENITH 2K26 - The AI Voyage!</div>
-      ${idbox('')}
-      <div class="facts">
-        ${fact('Team Name',esc(t.name))}${RESULTS[t.id]?fact('Domain',esc(domain)):''}${t.leader?fact('Team Leader',esc(t.leader)):''}
-        ${t.count?fact('Team Size',esc(t.count)+' members'):''}${t.org?fact('Organisation',esc(t.org)):''}
+  const domain = (t.id in RESULTS)
+    ? (RESULTS[t.id] || 'Shortlisted')
+    : null;
+
+  const idbox = cls => `
+    <div class="idbox ${cls}">
+      <div>
+        <div class="l">Your assigned Team ID</div>
+        <div class="v" id="tid">${esc(t.id)}</div>
       </div>
+      ${cls === '' ? '<button type="button" class="ghost" id="copy">Copy Team ID</button>' : ''}
+    </div>`;
+
+  if(domain){
+    out.innerHTML = `
+      <div class="banner ok">
+        Congratulations! Your team has been SHORTLISTED for the next round of ZENITH 2K26 - The AI Voyage!
+      </div>
+
+      ${idbox('')}
+
+      <div class="facts">
+        ${fact('Team Name',esc(t.name))}
+        ${RESULTS[t.id] ? fact('Domain',esc(domain)) : ''}
+        ${t.leader ? fact('Team Leader',esc(t.leader)) : ''}
+        ${t.count ? fact('Team Size',esc(t.count) + ' members') : ''}
+        ${t.org ? fact('Organisation',esc(t.org)) : ''}
+      </div>
+
       <div class="h">Next steps: complete your registration</div>
-      <p>Register on Luma using your Team ID above, then have every team member join the official WhatsApp group for schedules, guidelines and announcements.</p>
-      <a class="cta block" href="${LUMA}" target="_blank" rel="noopener">Complete Luma registration  →</a>
-      <p><strong>WhatsApp Group Link:</strong> <a href="${WA}" target="_blank" rel="noopener" style="word-break:break-all">${esc(WA)}</a></p>
+
+      <p>
+        Register on Luma using your Team ID above, then have every team member join the official WhatsApp group for schedules, guidelines and announcements.
+      </p>
+
+      <a class="cta block" href="${LUMA}" target="_blank" rel="noopener">
+        Complete Luma registration →
+      </a>
+
+      <p>
+        <strong>WhatsApp Group Link:</strong>
+        <a href="${WA}" target="_blank" rel="noopener" style="word-break:break-all">${esc(WA)}</a>
+      </p>
+
       <div class="h">Event details</div>
-      ${fact('Event','ZENITH 2K26 - The AI Voyage')}${fact('Dates','17th, 18th & 19th December 2026')}${fact('Venue','MLR Institute of Technology, Hyderabad')}
-      <p style="margin-top:18px">Get ready for an exciting and rewarding hackathon experience!</p>`;
-    $('#copy').addEventListener('click',async e=>{
-      const b=e.currentTarget;
-      try{await navigator.clipboard.writeText(t.id);}catch{const r=document.createRange();r.selectNodeContents($('#tid'));const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');}
-      b.textContent='Copied';setTimeout(()=>b.textContent='Copy Team ID',1800);
+
+      ${fact('Event','ZENITH 2K26 - The AI Voyage')}
+      ${fact('Dates','17th, 18th & 19th December 2026')}
+      ${fact('Venue','MLR Institute of Technology, Hyderabad')}
+
+      <p style="margin-top:18px">
+        Get ready for an exciting and rewarding hackathon experience!
+      </p>`;
+
+    $('#copy').addEventListener('click', async e => {
+      const button = e.currentTarget;
+
+      try{
+        await navigator.clipboard.writeText(t.id);
+      }catch{
+        const range = document.createRange();
+        range.selectNodeContents($('#tid'));
+        const selection = getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        document.execCommand('copy');
+        selection.removeAllRanges();
+      }
+
+      button.textContent = 'Copied';
+      setTimeout(() => {
+        button.textContent = 'Copy Team ID';
+      },1800);
     });
+
     confetti();
+
   }else{
-    out.innerHTML=`
-      <div class="banner no">Thank you for participating in Round 1 of ZENITH 2K26! Unfortunately, your team was not shortlisted for the next round.</div>
+    out.innerHTML = `
+      <div class="banner no">
+        Thank you for participating in Round 1 of ZENITH 2K26!
+        Unfortunately, your team was not shortlisted for the next round.
+      </div>
+
       ${idbox('amber')}
-      <div class="facts">${fact('Team Name',esc(t.name))}${t.leader?fact('Team Leader',esc(t.leader)):''}</div>
-      <p style="margin-top:18px">We received a remarkable number of strong entries, and the effort your team put into its Round 1 PPT was noticed. Keep building, keep experimenting, and we hope to see you at future SCOPE Club events.</p>
-      <p><strong>Team ZENITH 2K26</strong><br>SCOPE Club, MLR Institute of Technology</p>`;
+
+      <div class="facts">
+        ${fact('Team Name',esc(t.name))}
+        ${t.leader ? fact('Team Leader',esc(t.leader)) : ''}
+      </div>
+
+      <p style="margin-top:18px">
+        We received a remarkable number of strong entries, and the effort your team put into its Round 1 PPT was noticed.
+        Keep building, keep experimenting, and we hope to see you at future SCOPE Club events.
+      </p>
+
+      <p>
+        <strong>Team ZENITH 2K26</strong><br>
+        SCOPE Club, MLR Institute of Technology
+      </p>`;
   }
-  out.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+
+  out.scrollIntoView({
+    behavior:matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth',
+    block:'start'
+  });
 }
 
-/* one-shot confetti, skipped when reduced motion is requested */
+/* CONFETTI ANIMATION */
 function confetti(){
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  const c=$('#confetti'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
-  const cols=['#20e399','#f86628','#5b57e6','#ece9e2'];
-  const P=Array.from({length:110},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.4,w:5+Math.random()*6,h:8+Math.random()*8,vx:-1.5+Math.random()*3,vy:2+Math.random()*3.5,r:Math.random()*6,vr:-.2+Math.random()*.4,c:cols[Math.random()*4|0]}));
-  let f=0;(function tick(){
-    x.clearRect(0,0,c.width,c.height);
-    P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.globalAlpha=Math.max(0,1-f/170);x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore();});
-    if(++f<170)requestAnimationFrame(tick);else x.clearRect(0,0,c.width,c.height);
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+
+  const canvas = $('#confetti');
+  const ctx = canvas.getContext('2d');
+
+  canvas.width = innerWidth;
+  canvas.height = innerHeight;
+
+  const colors = ['#20e399','#f86628','#5b57e6','#ece9e2'];
+
+  const particles = Array.from({length:110}, () => ({
+    x:Math.random() * canvas.width,
+    y:-20 - Math.random() * canvas.height * .4,
+    w:5 + Math.random() * 6,
+    h:8 + Math.random() * 8,
+    vx:-1.5 + Math.random() * 3,
+    vy:2 + Math.random() * 3.5,
+    r:Math.random() * 6,
+    vr:-.2 + Math.random() * .4,
+    c:colors[Math.random() * colors.length | 0]
+  }));
+
+  let frame = 0;
+
+  (function tick(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    particles.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.r += p.vr;
+
+      ctx.save();
+      ctx.translate(p.x,p.y);
+      ctx.rotate(p.r);
+      ctx.fillStyle = p.c;
+      ctx.globalAlpha = Math.max(0,1-frame/170);
+      ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+      ctx.restore();
+    });
+
+    if(++frame < 170){
+      requestAnimationFrame(tick);
+    }else{
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+    }
   })();
 }
 </script>
